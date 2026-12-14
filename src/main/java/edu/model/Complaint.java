@@ -71,6 +71,12 @@ public class Complaint
     public void setDescription(String description) {
         this.description = description;
     }
+    public String getReportedBy() {
+        return reportedBy;
+    }
+    public void setReportedBy(String reportedBy) {
+        this.reportedBy = reportedBy;
+    }
     @Override
     public String toString() {
         return "Complaint{" +
@@ -81,6 +87,7 @@ public class Complaint
                 ", date='" + date + '\'' +
                 ", status='" + status + '\'' +
                 ", description='" + description + '\'' +
+                ", reportedBy='" + reportedBy + '\'' +
                 '}';
     }
 }

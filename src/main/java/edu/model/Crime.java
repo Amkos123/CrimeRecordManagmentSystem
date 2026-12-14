@@ -12,6 +12,8 @@ public class Crime
     private String location;
     private String date;
     private String status;
+    private Integer XCordinate;
+    private Integer YCordinate;
 
     //prazan konstruktor
     public Crime() {
@@ -25,6 +27,8 @@ public class Crime
         this.location = location;
         this.date = date;
         this.status = status;
+        this.XCordinate = null;
+        this.YCordinate = null;
     }
     //setteri i getteri
     public String getCrimeId() {
@@ -69,6 +73,18 @@ public class Crime
     public void setId(ObjectId id) {
         this.id = id;
     }
+    public Integer getXCordinate() {
+        return XCordinate;
+    }
+    public void setXCordinate(Integer XCordinate) {
+        this.XCordinate = XCordinate;
+    }
+    public Integer getYCordinate() {
+        return YCordinate;
+    }
+    public void setYCordinate(Integer YCordinate) {
+        this.YCordinate = YCordinate;
+    }
     @Override
     public String toString() {
         return "Crime{" +
@@ -79,6 +95,8 @@ public class Crime
                 ", location='" + location + '\'' +
                 ", date='" + date + '\'' +
                 ", status='" + status + '\'' +
+                ", XCordinate=" + XCordinate +
+                ", YCordinate=" + YCordinate +
                 '}';
     }
 }

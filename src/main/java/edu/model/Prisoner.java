@@ -118,6 +118,12 @@ public class Prisoner {
         this.dateIncarcerated = dateIncarcerated;
 
     }
+    public String getAddedBy() {
+        return addedBy;
+    }
+    public void setAddedBy(String addedBy) {
+        this.addedBy = addedBy;
+    }
     @Override
     public String toString() {
         return "Prisoner{" +
@@ -131,6 +137,7 @@ public class Prisoner {
                 ", sentence='" + sentence + '\'' +
                 ", status='" + status + '\'' +
                 ", dateIncarcerated='" + dateIncarcerated + '\'' +
+                ", addedBy='" + addedBy + '\'' +
                 '}';
     }
 }
