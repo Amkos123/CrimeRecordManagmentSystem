@@ -20,15 +20,15 @@ public class Crime
 
     }
     //konstruktor sa parametrima
-    public Crime(String crimeId, String title, CrimeType type, String location, String date, String status) {
+    public Crime(String crimeId, String title, CrimeType type, String location, String date, String status,Integer XCordinate,Integer YCordinate) {
         this.crimeId = crimeId;
         this.Title = title;
         this.type = type;
         this.location = location;
         this.date = date;
         this.status = status;
-        this.XCordinate = null;
-        this.YCordinate = null;
+        this.XCordinate = XCordinate;
+        this.YCordinate = YCordinate;
     }
     //setteri i getteri
     public String getCrimeId() {
