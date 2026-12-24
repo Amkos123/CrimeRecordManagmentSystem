@@ -1,6 +1,7 @@
 package edu.gui.admin;
 import edu.gui.LoginWindow;
 import edu.gui.records.AddCriminalWindow;
+import edu.gui.records.EditRecordsWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -47,7 +48,7 @@ public class MainMenuWindow extends JFrame {
             addButton(buttonPanel, "Add Criminal Record", e -> new AddCriminalWindow().setVisible(true));
         }
         if (role.equalsIgnoreCase("Detective") || role.equalsIgnoreCase("Admin")) {
-            addButton(buttonPanel, "Edit Criminal Records", e -> uskoro());
+            addButton(buttonPanel, "Edit Criminal Records", e -> new EditRecordsWindow().setVisible(true));
             addButton(buttonPanel, "Search Criminal Records", e -> uskoro());
         }
         JButton logoutButton = new JButton("Logout");

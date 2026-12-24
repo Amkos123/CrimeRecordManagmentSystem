@@ -78,11 +78,10 @@ public class AddCriminalWindow extends JFrame {
             String crime = crimeField.getText().trim();
             int sentence = Integer.parseInt(sentenceField.getText().trim());
             String gender = (String) genderBox.getSelectedItem();
-            String nationality = nationalityField.getText();
+            String nationality = nationalityField.getText().trim();
             String bailStatus = bailStatusField.getText();
             String jailTerm = jailTermField.getText();
-            if (name.isEmpty() || crime.isEmpty() || nationality.isEmpty()
-                    || bailStatus.isEmpty() || jailTerm.isEmpty()) {
+            if (name.isEmpty() || crime.isEmpty() || nationality.isEmpty()) {
                 JOptionPane.showMessageDialog(this,
                         "Please fill in all fields",
                         "Error",
@@ -90,7 +89,7 @@ public class AddCriminalWindow extends JFrame {
                 return;
             }
 
-            if (sentence < 0) {
+            if (sentence <= 0) {
                 JOptionPane.showMessageDialog(this,
                         "Sentence cannot be negative",
                         "Error",

@@ -6,7 +6,7 @@ import org.bson.types.ObjectId;
 import java.util.Optional;
 
 public class ChargeSheetRepository extends BaseRepository<ChargeSheet> {
-    private static final String COLLECTION_NAME = "chargesheets";
+    private static final String COLLECTION_NAME = "charge_sheets";
 
     public ChargeSheetRepository() {
         super(COLLECTION_NAME, ChargeSheet.class);

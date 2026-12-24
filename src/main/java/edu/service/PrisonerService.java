@@ -38,11 +38,11 @@ public class PrisonerService {
 
     }
 
-    public List<Prisoner> getPrisonersByCriminalRecordId(String criminalRecordId) {
+    public List<Prisoner> getPrisonersByCriminalRecordId(ObjectId criminalRecordId) {
         return prisonerRepository.findByField("criminalRecordId", criminalRecordId);
     }
 
-    public List<Prisoner> getPrisonersByChargeSheetId(String chargeSheetId) {
+    public List<Prisoner> getPrisonersByChargeSheetId(ObjectId chargeSheetId) {
         return prisonerRepository.findByField("chargeSheetId", chargeSheetId);
     }
 
