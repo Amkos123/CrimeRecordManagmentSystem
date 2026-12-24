@@ -16,16 +16,16 @@ public class ChargeSheetService {
         this.chargeSheetRepository = new ChargeSheetRepository();
     }
 
-    public boolean addChargeSheet(String caseNumber, ObjectId criminalRecordId, String criminalName,
+    public void addChargeSheet(String caseNumber, ObjectId criminalRecordId, String criminalName,
                                   String crimeTitle, String charges, String dateFiled,
                                   String status, String filedBy) {
         if (chargeSheetRepository.findByCaseNumber(caseNumber).isPresent()) {
             System.out.println("Charge sheet with case number: " + caseNumber + " already exists.");
-            return false;
+            return;
         }
         ChargeSheet chargeSheet = new ChargeSheet(caseNumber, criminalRecordId, criminalName, crimeTitle, charges, dateFiled, status, filedBy);
         chargeSheetRepository.save(chargeSheet);
-        return true;
+
     }
 
     public List<ChargeSheet> getAllChargeSheets() {
@@ -40,8 +40,8 @@ public class ChargeSheetService {
         return chargeSheetRepository.findByCaseNumber(caseNumber);
     }
 
-    public Optional<ChargeSheet> getChargeSheetByCriminalRecordId(String criminalRecordId) {
-        return chargeSheetRepository.findOneByField("criminalRecordId", new ObjectId(criminalRecordId));
+    public List<ChargeSheet> getChargeSheetsByCriminalRecordId(String criminalRecordId) {
+        return chargeSheetRepository.findByField("criminalRecordId", new ObjectId(criminalRecordId));
     }
 
     public boolean updateChargeSheet(String caseNumber, ObjectId criminalRecordId, String criminalName,
@@ -67,14 +67,14 @@ public class ChargeSheetService {
         }
     }
 
-    public boolean deleteChargeSheet(String caseNumber) {
-        Optional<ChargeSheet> optionalChargeSheet = chargeSheetRepository.findByCaseNumber(caseNumber);
+    public boolean deleteChargeSheet(ObjectId id) {
+        Optional<ChargeSheet> optionalChargeSheet = chargeSheetRepository.findById(id);
         if (optionalChargeSheet.isPresent()) {
             chargeSheetRepository.deleteById(optionalChargeSheet.get().getId());
-            System.out.println("Deleted charge sheet with case number: " + caseNumber);
+            System.out.println("Deleted charge sheet with id: " + id);
             return true;
         } else {
-            System.out.println("Charge sheet with case number: " + caseNumber + " not found.");
+            System.out.println("Charge sheet with id: " + id + " not found.");
             return false;
         }
     }

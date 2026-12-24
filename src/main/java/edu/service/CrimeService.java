@@ -27,12 +27,12 @@ public class CrimeService {
         return crimeRepository.findByCrimeId(crimeId);
     }
 
-    public Optional<Crime> getCrimeByObjectId(String objectId) {
-        return crimeRepository.findById(new ObjectId(objectId));
+    public Optional<Crime> getCrimeByObjectId(ObjectId objectId) {
+        return crimeRepository.findById(objectId);
     }
 
-    public Optional<Crime> getCrimeByType(CrimeType type) {
-        return crimeRepository.findOneByField("type", type);
+    public List<Crime> getCrimesByType(CrimeType type) {
+        return crimeRepository.findByField("type", type);
     }
 
     public boolean updateCrime(String crimeId, String title, CrimeType type, String location, String date, String status, Integer XCoordinate, Integer YCoordinate) {
@@ -57,8 +57,8 @@ public class CrimeService {
         }
     }
 
-    public boolean deleteCrime(String crimeId) {
-        Optional<Crime> optionalCrime = crimeRepository.findById(new ObjectId(crimeId));
+    public boolean deleteCrime(ObjectId crimeId) {
+        Optional<Crime> optionalCrime = crimeRepository.findById(crimeId);
         if (optionalCrime.isPresent()) {
             crimeRepository.deleteById(optionalCrime.get().getId());
             System.out.println("Deleted crime with objectId: " + crimeId);

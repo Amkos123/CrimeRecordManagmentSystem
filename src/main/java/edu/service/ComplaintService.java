@@ -16,30 +16,29 @@ public class ComplaintService {
         this.complaintRepository = new ComplaintRepository();
     }
 
-    public boolean addComplaint(String title, String category, String location, String date, String status, String description, String reportedBy) {
+    public void addComplaint(String title, String category, String location, String date, String status, String description, String reportedBy) {
         if(complaintRepository.findOneByField("title", title).isPresent()) {
             System.out.println("Complaint with title: " + title + " already exists.");
-            return false;
-        }
+        return;}
         Complaint complaint = new Complaint(title, category, location, date, status, description, reportedBy);
         complaintRepository.save(complaint);
-        return true;
+
     }
 
     public List<Complaint> getAllComplaints() {
         return complaintRepository.findAll();
     }
 
-    public Optional<Complaint> getComplaintById(String objectId) {
-        return complaintRepository.findById(new ObjectId(objectId));
+    public Optional<Complaint> getComplaintById(ObjectId objectId) {
+        return complaintRepository.findById(objectId);
     }
 
-    public Optional<Complaint> getComplaintByReporter(String reportedBy) {
-        return complaintRepository.findOneByField("reportedBy", reportedBy);
+    public List<Complaint> getComplaintsByReporter(String reportedBy) {
+        return complaintRepository.findByField("reportedBy", reportedBy);
     }
 
-    public boolean updateComplaint(String objectId, String title, String category, String location, String date, String status, String description, String reportedBy) {
-        Optional<Complaint> optionalComplaint = complaintRepository.findById(new ObjectId(objectId));
+    public boolean updateComplaint(ObjectId objectId, String title, String category, String location, String date, String status, String description, String reportedBy) {
+        Optional<Complaint> optionalComplaint = complaintRepository.findById(objectId);
 
         Bson updates = new Document("$set", new Document()
                 .append("title", title)
@@ -60,8 +59,8 @@ public class ComplaintService {
         }
     }
 
-    public boolean deleteComplaint(String objectId) {
-        Optional<Complaint> optionalComplaint = complaintRepository.findById(new ObjectId(objectId));
+    public boolean deleteComplaint(ObjectId objectId) {
+        Optional<Complaint> optionalComplaint = complaintRepository.findById(objectId);
         if (optionalComplaint.isPresent()) {
             complaintRepository.deleteById(optionalComplaint.get().getId());
             System.out.println("Deleted complaint with objectId: " + objectId);

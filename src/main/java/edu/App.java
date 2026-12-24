@@ -1,24 +1,33 @@
 package edu;
-import edu.model.User;
+import com.formdev.flatlaf.FlatDarculaLaf;
+import edu.gui.LoginWindow;
 import edu.service.UserService;
+import javax.swing.*;
 public class App {
     public static void main(String[] args) {
+        try {
+            UIManager.setLookAndFeel(new FlatDarculaLaf());
+        } catch (Exception ex) {
+            System.err.println("Failed to initialize FlatLaf LookAndFeel.");
+            ex.printStackTrace();
+        }MongoDBConnection.getDatabase();
+        System.out.println("CRMS Application Starting...");
         UserService userService = new UserService();
-        userService.register("admin", "admin123", "Admin", true);
-        userService.register("detektiv", "detektiv123", "Detective", false);
-        userService.register("admin", "nesto", "Admin", true);
-        System.out.println();
-        System.out.println("Prijava admin/admin123 -> " + userService.login("admin",
-                "admin123"));
-        System.out.println("Prijava admin/pogresna -> " + userService.login("admin",
-                "pogresna"));
-        System.out.println("Prijava detektiv/detektiv123 -> " +
-                userService.login("detektiv", "detektiv123"));
-        System.out.println();
-        System.out.println("Svi korisnici u bazi:");
-        for (User u : userService.getAllUsers()) {
-            System.out.println(" " + u);
+        if (userService.findUserByUsername("admin").isEmpty()) {
+            userService.register("admin", "1234", "Admin", true);
+            System.out.println("Default Admin user created.");
+        } else {
+            System.out.println("Admin user already exists.");
         }
-        MongoDBConnection.closeConnection();
+        if (userService.findUserByUsername("detective1").isEmpty()) {
+            userService.register("detective1", "abcd", "Detective", true);
+            System.out.println("Default Detective user created.");
+        } else {
+            System.out.println("Detective user already exists.");
+        }
+        SwingUtilities.invokeLater(() -> {
+            LoginWindow loginWindow = new LoginWindow();
+            loginWindow.setVisible(true);
+        });
     }
 }
